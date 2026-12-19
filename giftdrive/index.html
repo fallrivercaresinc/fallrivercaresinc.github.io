@@ -71,35 +71,21 @@
   <div class="sub">Christmas Gift Drive — neighbors helping neighbors</div>
 </header>
 <div style="text-align:center;padding:.9rem 1rem 0">
-  <span style="display:inline-block;background:#fff3cd;border:1px solid #e0c46a;border-radius:12px;padding:.7rem 1.2rem;font-weight:700;color:#5c4a12">🎄 Family signups are closed for this Christmas — we're taking care of the families who already signed up.</span>
+  <span style="display:inline-block;background:#fff3cd;border:1px solid #e0c46a;border-radius:12px;padding:.7rem 1.2rem;font-weight:700;color:#5c4a12">🎄 Family signups and adoptions are closed for this Christmas. Thank you to everyone who helped.</span>
 </div>
 <div id="helped" style="display:none;text-align:center;padding:.7rem 1rem 0">
   <span style="display:inline-block;background:#e8f5e9;border:1px solid #a5d6a7;border-radius:999px;padding:.45rem 1.2rem;font-weight:700;color:#2e7d32">🎄 <span id="helpedText"></span></span>
 </div>
 <div class="wrap">
 
-  <div class="card">
-    <h2>How it works</h2>
-    <div class="steps">
-      <div class="step"><div class="n">1</div><div><strong>Pick a family</strong> below that fits what you'd like to give.</div></div>
-      <div class="step"><div class="n">2</div><div><strong>Tap Adopt</strong> and leave your name and email. You'll see the full wish list right away.</div></div>
-      <div class="step"><div class="n">3</div><div><strong>Drop off</strong> your wrapped gifts at our location below by <strong>December 15th</strong>. Families pick up from there.</div></div>
-    </div>
-    <p style="margin-top:.8rem"><em>Gift ideas are just suggestions to help you shop — give what fits your budget and your heart.</em></p>
-  </div>
+  <div class="card"><h2>Adoptions are closed</h2><p>The list of families is closed for this Christmas. No new adoptions, please — it is too close to Christmas to start a new one. Thank you to every neighbor who adopted a family this year.</p></div>
 
   <div class="progress" id="progress" style="display:none">
     <div><strong id="ptext"></strong></div>
     <div class="bar"><div id="pfill"></div></div>
   </div>
 
-  <div id="families"><div class="loading">Loading families…</div></div>
-
-  <div class="card gift">
-    <h2>🎁 Rather donate a gift card?</h2>
-    <p>We use donated gift cards to buy gifts for families — especially families still waiting to be adopted. Drop the physical card off at our location below.</p>
-    <p style="margin-top:.8rem"><button class="btn green" onclick="openGiftCard()">Pledge a gift card</button></p>
-  </div>
+  <div id="families" style="display:none"></div>
 
   <div class="card drop">
     <h2>📍 Drop-off</h2>
@@ -109,9 +95,9 @@
   <div class="card" id="needhelp">
     <h2>🎄 Family signups are closed</h2>
     <p>So many families asked for help this Christmas that we've had to close signups. We want to take good care of the families who already signed up.</p>
-    <p style="margin-top:.6rem">If you already signed up, nothing changes for you. We're still working on getting your gifts to you.</p>
+    <p style="margin-top:.6rem">Families are only contacted if gifts are received for them.</p>
     <p style="margin-top:.6rem">If you need help with something else, email us at <a id="helpEmail" href="mailto:Fallrivercaresinc@gmail.com">Fallrivercaresinc@gmail.com</a>.</p>
-    <p style="margin-top:.6rem"><strong>Want to help instead?</strong> You can still adopt a family above, or donate a gift card and we'll do the shopping.</p>
+    
   </div>
 </div>
 <footer><div style="font-size:.72rem;color:#999;margin-bottom:.35rem">Signing up does not guarantee gifts. Fall River Cares relies on donations from the community, and we cannot help every family who signs up. Families are only contacted if gifts are received for them.</div>Fall River Cares &bull; Supporting children and families across the Greater Fall River area</footer>
@@ -253,11 +239,7 @@ function kidLine(f){
   if(parts.length) base += ' \u2022 ' + parts.join(', ');
   return base;
 }
-function load(){
-  apiGet('families', {}, render, function(){
-    document.getElementById('families').innerHTML = '<div class="loading">Could not load families. Please try again later.</div>';
-  });
-}
+function load(){ /* Adoptions closed Dec 19, 2026 — family list taken down. */ }
 
 function render(d){
   var box = document.getElementById('families');
